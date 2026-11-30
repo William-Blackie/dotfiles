@@ -33,5 +33,5 @@ jobs:
 
       # test-neovim needs the lazy.nvim plugin cache from a real machine; skip it here.
       - run:
-          make format-check lint test-python test-nix test-onepassword
-          test-secrets test-vorssaint
+          make format-check lint test-python test-nix test-nvim-python-env
+          test-onepassword test-secrets test-vorssaint

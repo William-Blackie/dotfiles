@@ -1,19 +1,20 @@
 { pkgs }:
 let
   # Match projects that enforce an exact required-version for uv.
-  version = "0.13.6";
+  # Keep in step with the dot_config/exact_nvim/data/virtualenvs/python/pyproject.toml uv_build floor.
+  version = "0.13.10";
   releases = {
     aarch64-darwin = {
       platform = "aarch64-apple-darwin";
-      hash = "sha256-YPvVyKHtaBhF7qKNnWIvzeA8UekaQ0ZbZKHhfbHtNHI=";
+      hash = "sha256-5Bm/B1M72/SHlfx5NgHINN1521eoxJzo4lz+OoY5lY0=";
     };
     aarch64-linux = {
       platform = "aarch64-unknown-linux-musl";
-      hash = "sha256-gZaS5ATSPlqua8RMDiYPH1SS/RkQq0aTssZQ+Sbb6AA=";
+      hash = "sha256-aBdAhP5AtjADYcWyA4BmEg3GLJKSDCKg8x9vx0sGa1c=";
     };
     x86_64-linux = {
       platform = "x86_64-unknown-linux-musl";
-      hash = "sha256-XWHya2xyE3ee2pDtxpceprC3lr+41JpXTIrWm1mDhUg=";
+      hash = "sha256-VZeXA4AIOjQLeYOvBahIJLTbHGK3BZx5aTW3/W3JX9I=";
     };
   };
   release = releases.${pkgs.stdenv.hostPlatform.system};

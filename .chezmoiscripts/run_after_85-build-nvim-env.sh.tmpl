@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PYTHON_VERSION="3.12"
 NODE_MAJOR="24"
 PNPM_VERSION="11.13.1"
 RUBY_GEM_VERSION="0.10.0"
@@ -15,6 +14,8 @@ ENV_ROOT="${XDG_DATA_HOME}/nvim/env"
 STATE_DIR="${XDG_STATE_HOME}/chezmoi/nvim-env"
 
 PYTHON_MANIFEST_DIR="${MANIFEST_ROOT}/python"
+# Read from the manifest instead of hardcoding, so a version bump there can't drift out of sync.
+PYTHON_VERSION="$(cat "${PYTHON_MANIFEST_DIR}/.python-version" 2>/dev/null || echo 3.12)"
 NODE_MANIFEST_DIR="${MANIFEST_ROOT}/node"
 PYTHON_ENV_DIR="${ENV_ROOT}/python"
 NODE_ENV_DIR="${ENV_ROOT}/node"

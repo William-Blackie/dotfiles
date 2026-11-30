@@ -23,6 +23,7 @@ PYTHON_UV_RUN := UV_PROJECT_ENVIRONMENT="$(PYTHON_UV_ENV)" PYTHONDONTWRITEBYTECO
 	test-neovim \
 	test-vorssaint \
 	test-nix \
+	test-nvim-python-env \
 	test-onepassword \
 	test-secrets \
 	test-python \
@@ -78,7 +79,7 @@ apply:
 
 ### Utils
 ## format, lint, and test all files
-check: format-check lint test-neovim test-python test-nix test-onepassword test-secrets test-vorssaint
+check: format-check lint test-neovim test-python test-nix test-nvim-python-env test-onepassword test-secrets test-vorssaint
 
 ## test live secret rendering with a fake 1Password CLI
 test-secrets:
@@ -91,6 +92,10 @@ test-onepassword:
 ## test Nix bootstrap and profile switching without installing packages
 test-nix:
 	bash tests/nix-bootstrap.sh
+
+## test the Nix-pinned uv can sync the Neovim Python env's manifest
+test-nvim-python-env:
+	bash tests/nvim-python-env.sh
 
 ## test neovim configuration
 test-neovim:
