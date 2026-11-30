@@ -19,20 +19,18 @@ gui:
       - "#cdd6f4"
     searchingActiveBorderColor:
       - "#f9e2af"
-  authorColors:
-    "*": "#b4befe"
-  branchColors:
-    "main": "#a6e3a1"
-    "master": "#a6e3a1"
-    "develop": "#f9e2af"
-    "feature/*": "#89b4fa"
-    "hotfix/*": "#f38ba8"
-    "release/*": "#cba6f7"
-    "support/*": "#94e2d5"
-
+    authorColors:
+      "*": "#b4befe"
+    branchColorPatterns:
+      "^main(/|$)": "#a6e3a1"
+      "^master(/|$)": "#a6e3a1"
+      "^develop(/|$)": "#f9e2af"
+      "^feature/\\*(/|$)": "#89b4fa"
+      "^hotfix/\\*(/|$)": "#f38ba8"
+      "^release/\\*(/|$)": "#cba6f7"
+      "^support/\\*(/|$)": "#94e2d5"
 git:
   overrideGpg: true
-
 customCommands:
   - key: "G"
     command: "gh pr view -w {{.SelectedLocalBranch.Name}}"
