@@ -28,7 +28,9 @@ gaps.outer.top        = 0
 gaps.outer.right      = 0
 
 [workspace-to-monitor-force-assignment]
-9 = "sidecar"
+# Use the name of the monitor as reported by AeroSpace, not the display name in System Preferences.
+# ipad, work monitor
+9 = ["sidecar", "dell"]
 
 [mode.main.binding]
 # Option + Space enters a one-shot AeroSpace prefix mode, mirroring tmux's
