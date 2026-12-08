@@ -1,0 +1,40 @@
+# Local ignore rules and native Mac Syncthing settings.
+# Pairing and network options are applied in Syncthing's UI or built-in CLI.
+# Keep keys, API tokens, databases and vault contents outside this repository.
+obsidian:
+  ignores:
+    - /.obsidian
+    - /.obsidian/**
+    - (?d).DS_Store
+  mac:
+    device:
+      deviceID: Y2QMXP6-4B52FOR-BDIIKEA-BSQSHBZ-FAT6BH4-3D5JEHT-NRD3T7S-OLSZ3QG
+      name: homelab-syncthing
+      addresses:
+        - tcp://syncthing-peer.404500404.xyz:22000
+      autoAcceptFolders: false
+    folder:
+      id: obsidian-notes
+      label: Obsidian Notes
+      type: sendreceive
+      filesystemType: basic
+      rescanIntervalS: 3600
+      fsWatcherEnabled: true
+      fsWatcherDelayS: 10
+      ignorePerms: true
+      versioning:
+        type: simple
+        params:
+          keep: "5"
+      devices:
+        - deviceID: Y2QMXP6-4B52FOR-BDIIKEA-BSQSHBZ-FAT6BH4-3D5JEHT-NRD3T7S-OLSZ3QG
+    options:
+      raw-listen-addresses: tcp://127.0.0.1:22000
+      global-ann-enabled: false
+      local-ann-enabled: false
+      relays-enabled: false
+      natenabled: false
+      start-browser: false
+      uraccepted: -1
+      auto-upgrade-intervalh: 0
+      crenabled: false

@@ -25,6 +25,16 @@ node_modules/
 **/node_modules/
 tests/
 
+{{ if ne .chezmoi.os "darwin" -}}
+Sync/
+Obsidian
+{{ else -}}
+{{ $obsidian := lstat (joinPath .chezmoi.homeDir "Obsidian") -}}
+{{ if and $obsidian (ne $obsidian.type "symlink") -}}
+Obsidian
+{{ end -}}
+{{ end -}}
+
 {{ $workSecrets := get . "workSecrets" | default dict -}}
 {{ if not (and (get $workSecrets "account") (get $workSecrets "awsCredentials")) -}}
 .config/aws/credentials

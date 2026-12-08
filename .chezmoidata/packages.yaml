@@ -1,7 +1,8 @@
 packages:
   darwin:
-    # CLI tools (including macOS-only utilities) live in .nix/flake.nix.
-    brews: []
+    # CLI tools live in .nix/flake.nix; Homebrew owns the Syncthing login service.
+    brews:
+      - "syncthing"
     casks:
       - "1password"
       - "font-jetbrains-mono-nerd-font"

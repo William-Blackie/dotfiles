@@ -34,10 +34,10 @@ exec zsh -l
 Before reading source state (including during `init --apply`), chezmoi installs
 1Password CLI through Nix if the managed `op` is missing. Apply installs the
 shared CLI tools before running build scripts. Homebrew remains responsible for
-macOS desktop apps and fonts. Blueutil, Borders, and SwitchAudioSource are Nix
-packages on macOS. Existing Homebrew tools are not uninstalled automatically;
-the Nix profile takes priority in new shells. The remaining desktop
-configuration is still macOS-first.
+macOS desktop apps, fonts, and the Syncthing login service. Blueutil, Borders,
+and SwitchAudioSource are Nix packages on macOS. Existing Homebrew tools are not
+uninstalled automatically; the Nix profile takes priority in new shells. The
+remaining desktop configuration is still macOS-first.
 
 ## Use
 
@@ -64,6 +64,34 @@ back into the repo before they can be shared across Macs.
 | Shortcut guide | `dot_hammerspoon/keyguide.lua`                |
 | k9s            | `dot_config/private_k9s`                      |
 | Vorssaint      | `dot_config/vorssaint/private_settings.plist` |
+| Obsidian sync  | `.chezmoidata/obsidian.yaml`                  |
+
+## Obsidian
+
+On macOS, `chezmoi apply` installs Syncthing through the Homebrew package list
+and enables its login service with a small after-script. Chezmoi manages
+`~/Sync/Obsidian/Notes/.stignore` and the `~/Obsidian` symlink, creating the
+vault directories as needed. An existing real directory or file at `~/Obsidian`
+is preserved. Vault contents remain unmanaged.
+
+`.chezmoidata/obsidian.yaml` supplies the ignore rules and records the Mac
+client settings. Use Syncthing's native UI at `http://127.0.0.1:8384` or its
+built-in `syncthing cli` to apply the recorded peer, folder, and network
+settings. Pairing requires approving this Mac's own device ID on the server;
+installation does not enroll it automatically. The client uses an explicit
+server address with discovery, relays, and NAT traversal disabled. Keep NetBird
+connected away from home.
+
+Open `~/Sync/Obsidian/Notes` as an existing folder vault after Syncthing reports
+Up to Date. Keep Obsidian Sync disabled. In Obsidian's core plugin settings, use
+`Daily` for daily notes, `YYYY-MM-DD` for their names, and `Templates/Daily.md`
+as their template; set the Templates folder to `Templates`. The `.obsidian`
+directory is excluded from synchronization so preferences and community plugins
+stay local to each device.
+
+Vault contents, Obsidian's vault registration, and Syncthing's keys, API tokens,
+and database remain outside this repository. This setup only configures the Mac
+and does not read another checkout or change the server.
 
 ## Keyboard
 
