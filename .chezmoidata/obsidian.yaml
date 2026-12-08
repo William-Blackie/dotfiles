@@ -3,8 +3,9 @@
 # Keep keys, API tokens, databases and vault contents outside this repository.
 obsidian:
   ignores:
-    - /.obsidian
-    - /.obsidian/**
+    - /.obsidian/workspace*
+    - /.obsidian/cache
+    - /.obsidian/.cache
     - (?d).DS_Store
   mac:
     device:

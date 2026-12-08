@@ -85,9 +85,15 @@ connected away from home.
 Open `~/Sync/Obsidian/Notes` as an existing folder vault after Syncthing reports
 Up to Date. Keep Obsidian Sync disabled. In Obsidian's core plugin settings, use
 `Daily` for daily notes, `YYYY-MM-DD` for their names, and `Templates/Daily.md`
-as their template; set the Templates folder to `Templates`. The `.obsidian`
-directory is excluded from synchronization so preferences and community plugins
-stay local to each device.
+as their template; set the Templates folder to `Templates`. Share `.obsidian`
+settings, bookmarks, themes and plugins through Syncthing. The ignore rules
+exclude only `.obsidian/workspace*`, `.obsidian/cache`, `.obsidian/.cache` and
+`.DS_Store`, so window layouts and caches stay local. Apply the same rules on
+every peer: `.stignore` itself does not sync. Close Obsidian while first syncing
+settings, then reopen it after Syncthing reports Up to Date. Back up existing
+device settings before enabling this on an established vault; resolve any
+settings conflicts using the intended configuration. Use mobile-compatible
+community plugins when sharing settings with an iPhone.
 
 Vault contents, Obsidian's vault registration, and Syncthing's keys, API tokens,
 and database remain outside this repository. This setup only configures the Mac
