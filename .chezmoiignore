@@ -24,6 +24,8 @@ docs/
 node_modules/
 **/node_modules/
 tests/
+keyboards/
+build/
 
 {{ if ne .chezmoi.os "darwin" -}}
 Sync/

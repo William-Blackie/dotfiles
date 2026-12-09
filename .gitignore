@@ -1,4 +1,5 @@
 node_modules/
+/build/
 
 # Local/editor artifacts
 .DS_Store

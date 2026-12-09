@@ -15,6 +15,11 @@ PYTHON_UV_RUN := UV_PROJECT_ENVIRONMENT="$(PYTHON_UV_ENV)" PYTHONDONTWRITEBYTECO
 
 .DEFAULT_GOAL := help
 
+VOYAGER_FLAKE := path:$(CURDIR)/keyboards/voyager
+VOYAGER_OUTPUT := $(CURDIR)/build/voyager
+
+.PHONY: voyager-build voyager-flash
+
 .PHONY: \
 	help \
 	install \
@@ -76,6 +81,16 @@ install:
 ## apply the chezmoi configuration to the home directory
 apply:
 	chezmoi apply -R --force
+
+### Voyager
+## build pinned Voyager firmware from the local keymap
+voyager-build:
+	mkdir -p build
+	nix build --no-update-lock-file "$(VOYAGER_FLAKE)" --out-link "$(VOYAGER_OUTPUT)"
+
+## build and flash Voyager firmware (press the keyboard reset button when prompted)
+voyager-flash: voyager-build
+	nix run --no-update-lock-file "$(VOYAGER_FLAKE)#zapp" -- flash "$(VOYAGER_OUTPUT)/voyager.bin"
 
 ### Utils
 ## format, lint, and test all files

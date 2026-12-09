@@ -112,7 +112,12 @@ AeroSpace uses `Option + Space` as a prefix: `h/j/k/l` focuses windows,
 `y/u/i/o` moves them, `p/n` cycles workspaces, and `m` focuses the next monitor.
 tmux uses `Control + Space`, with `Control + b` as a fallback. Other Option
 bindings remain available to Neovim. The Voyager firmware is managed in
-Oryx/Keymapp.
+[keyboards/voyager](keyboards/voyager/README.md). Run `make voyager-build` to
+build it, or `make voyager-flash` to build and flash it using Zapp. Nix pins the
+firmware and build tools; flashing is separate from `chezmoi apply`. On Voyager,
+hold `F` (Option) and tap the Space thumb key for AeroSpace, or hold the left
+thumb `Tab` (Control) and tap Space for tmux. Release both keys before the
+command key. Single taps type `F` / `Tab`; double taps type them twice.
 
 Vorssaint utilities use `Control + Option + Command` plus a key; see the guide.
 AeroSpace handles window management and macOS handles app switching. The

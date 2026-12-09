@@ -1,4 +1,5 @@
 node_modules/
+keyboards/voyager/original/keymap.json
 pnpm-lock.yaml
 **/pnpm-lock.yaml
 **/uv.lock
