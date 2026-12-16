@@ -7,7 +7,7 @@ INSTALL_PREFIX="${HOME}/.local"
 BUILD_TYPE="RelWithDebInfo"
 STATE_DIR="${HOME}/.local/state/chezmoi"
 STAMP_FILE="${STATE_DIR}/neovim-build.txt"
-BRANCH_NAME="release-0.12"
+BRANCH_NAME="release-0.13"
 
 if [[ ! -d "$REPO_DIR/.git" ]]; then
     exit 0
