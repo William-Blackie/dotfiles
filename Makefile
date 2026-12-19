@@ -14,7 +14,8 @@ LUA_FILES := $(shell git ls-files '*.lua' | while IFS= read -r f; do [ -f "$$f" 
 
 PYTHON_PROJECT_DIR := dot_config/exact_nvim/lua/django-orm-analyzer
 PYTHON_UV_ENV := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/uv/envs/django-orm-analyzer
-PYTHON_UV_RUN := UV_PROJECT_ENVIRONMENT="$(PYTHON_UV_ENV)" PYTHONDONTWRITEBYTECODE=1 uv run --no-active --project $(PYTHON_PROJECT_DIR)
+PYTHON_UV := UV_PROJECT_ENVIRONMENT="$(PYTHON_UV_ENV)" UV_PYTHON="$$(mise which python)" PYTHONDONTWRITEBYTECODE=1 mise exec -- uv
+PYTHON_UV_RUN := $(PYTHON_UV) run --no-active --project $(PYTHON_PROJECT_DIR)
 
 .DEFAULT_GOAL := help
 
@@ -80,7 +81,7 @@ help:
 install:
 	mise install --quiet
 	mise exec -- pnpm install --frozen-lockfile
-	UV_PROJECT_ENVIRONMENT="$(PYTHON_UV_ENV)" mise exec -- uv sync --locked --no-active --project $(PYTHON_PROJECT_DIR)
+	$(PYTHON_UV) sync --locked --no-active --project $(PYTHON_PROJECT_DIR)
 
 ### Chezmoi
 ## apply the chezmoi configuration to the home directory
