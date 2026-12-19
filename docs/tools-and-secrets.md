@@ -102,10 +102,14 @@ successful build, preserving the previous generation on failure:
 ~/.local/state/nix/profiles/dotfiles
 ```
 
-uv is pinned separately to 0.13.6 in `.nix/uv.nix` to match projects with an
-exact `required-version`. It uses checksum-verified upstream release binaries
-for each supported platform. Update the version and release hashes in that file,
-then apply; chezmoi tracks changes to the pin automatically.
+The Nix profile provides GNU Make and mise for project setup. Run `make install`
+in each checkout. Its `mise.toml` controls the tools used by Make. The dotfiles
+manifest stays in the source checkout so it does not change the tools used by
+other projects.
+
+The profile pins mise and uv in `.nix/mise.nix` and `.nix/uv.nix`. To update
+either package, change its version and release hashes for each supported
+platform, then apply. Chezmoi tracks both pins.
 
 AWS CLI and the Kubernetes tools are included in the shared profile. Node 24 is
 the default. NVM remains available on demand for project-specific versions:

@@ -1,6 +1,9 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
+# Use project tools even in shells without mise activation.
+export PATH := $(shell mise bin-paths | tr '\n' ':')$(PATH)
+
 PRETTIER_GLOBS := "**/*.{md,json,yml,yaml}"
 MARKDOWN_FILES := $(shell git ls-files '*.md')
 SHELL_FILES := $(shell git ls-files '*.sh' 'dot_zshenv' 'dot_config/exact_borders/executable_bordersrc' | while IFS= read -r f; do [ -f "$$f" ] && printf '%s\n' "$$f"; done)
@@ -73,9 +76,11 @@ help:
 	    } \
 	  }' $(MAKEFILE_LIST)
 
-## install node dependencies
+## install pinned tools and project dependencies
 install:
-	pnpm install
+	mise install --quiet
+	mise exec -- pnpm install --frozen-lockfile
+	UV_PROJECT_ENVIRONMENT="$(PYTHON_UV_ENV)" mise exec -- uv sync --locked --no-active --project $(PYTHON_PROJECT_DIR)
 
 ### Chezmoi
 ## apply the chezmoi configuration to the home directory

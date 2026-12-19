@@ -28,10 +28,12 @@ jobs:
           nix build nixpkgs#zsh -o /tmp/zsh
           echo "/tmp/zsh/bin" >> "$GITHUB_PATH"
 
-      - name: Install node dependencies
-        run: pnpm install --frozen-lockfile
+      - run: make install
+
+      # Use the Nix profile directly to check the editor bootstrap.
+      - run: bash tests/nvim-python-env.sh
 
       # test-neovim needs the lazy.nvim plugin cache from a real machine; skip it here.
       - run:
-          make format-check lint test-python test-nix test-nvim-python-env
-          test-onepassword test-secrets test-vorssaint
+          make format-check lint test-python test-nix test-onepassword
+          test-secrets test-vorssaint

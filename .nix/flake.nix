@@ -22,11 +22,13 @@
               pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "1password-cli" "terraform" ];
           };
           homelabTofu = import ./opentofu.nix { inherit pkgs; };
+          pinnedMise = import ./mise.nix { inherit pkgs; };
           pinnedUv = import ./uv.nix { inherit pkgs; };
         in
         {
           onepassword = pkgs._1password-cli;
           opentofu = homelabTofu;
+          mise = pinnedMise;
           uv = pinnedUv;
           default = pkgs.buildEnv {
             name = "dotfiles-tools";
@@ -70,6 +72,7 @@
                 lazygit
                 lua5_1
                 lua51Packages.luarocks
+                pinnedMise
                 ninja
                 nodejs_24
                 (perl.withPackages (ps: [ ps.NeovimExt ]))
