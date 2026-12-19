@@ -11,6 +11,7 @@
 **/.venv/
 **/.coverage
 Makefile
+mise.toml
 README.md
 .chezmoiignore
 .husky/

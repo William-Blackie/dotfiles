@@ -202,8 +202,12 @@ references, Nix updates and rollback, and NVM management.
 
 ## Checks
 
+Start with GNU Make and [mise](https://mise.jdx.dev/). The Nix profile includes
+both. Mise installs the CLI tools in [mise.toml](mise.toml), including Python,
+Node.js, npm and Corepack. Corepack uses the pnpm version in `package.json`.
+
 ```sh
-pnpm install
+make install
 make check
 ```
 

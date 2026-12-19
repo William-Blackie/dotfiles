@@ -1,6 +1,9 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
+# Use project tools even in shells without mise activation.
+export PATH := $(shell mise bin-paths | tr '\n' ':')$(PATH)
+
 PRETTIER_GLOBS := "**/*.{md,json,yml,yaml}"
 MARKDOWN_FILES := $(shell git ls-files '*.md')
 SHELL_FILES := $(shell git ls-files '*.sh' 'dot_zshenv' 'dot_config/exact_borders/executable_bordersrc' | while IFS= read -r f; do [ -f "$$f" ] && printf '%s\n' "$$f"; done)
@@ -11,7 +14,8 @@ LUA_FILES := $(shell git ls-files '*.lua' | while IFS= read -r f; do [ -f "$$f" 
 
 PYTHON_PROJECT_DIR := dot_config/exact_nvim/lua/django-orm-analyzer
 PYTHON_UV_ENV := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/uv/envs/django-orm-analyzer
-PYTHON_UV_RUN := UV_PROJECT_ENVIRONMENT="$(PYTHON_UV_ENV)" PYTHONDONTWRITEBYTECODE=1 uv run --no-active --project $(PYTHON_PROJECT_DIR)
+PYTHON_UV := UV_PROJECT_ENVIRONMENT="$(PYTHON_UV_ENV)" UV_PYTHON="$$(mise which python)" PYTHONDONTWRITEBYTECODE=1 mise exec -- uv
+PYTHON_UV_RUN := $(PYTHON_UV) run --no-active --project $(PYTHON_PROJECT_DIR)
 
 .DEFAULT_GOAL := help
 
@@ -73,9 +77,11 @@ help:
 	    } \
 	  }' $(MAKEFILE_LIST)
 
-## install node dependencies
+## install pinned tools and project dependencies
 install:
-	pnpm install
+	mise install --quiet
+	mise exec -- pnpm install --frozen-lockfile
+	$(PYTHON_UV) sync --locked --no-active --project $(PYTHON_PROJECT_DIR)
 
 ### Chezmoi
 ## apply the chezmoi configuration to the home directory

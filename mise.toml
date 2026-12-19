@@ -1,0 +1,9 @@
+[tools]
+node           = "24.21.0"
+npm            = "11.21.3"
+"npm:corepack" = "0.36.0"
+python         = "3.13.15"
+uv             = "0.13.10"
+shellcheck     = "0.11.0"
+shfmt          = "3.14.1"
+chezmoi        = "2.73.3"
