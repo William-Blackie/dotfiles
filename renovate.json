@@ -4,15 +4,18 @@
   "nix": {
     "enabled": true
   },
-  "platformAutomerge": true,
+  "platformAutomerge": false,
+  "ignoreTests": false,
+  "minimumReleaseAge": "48 hours",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "minimumReleaseAgeBuffer": null,
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "48 hours"
+  },
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchUpdateTypes": ["major", "minor", "patch", "pin", "digest"],
       "automerge": true
-    },
-    {
-      "matchUpdateTypes": ["major"],
-      "automerge": false
     }
   ]
 }
