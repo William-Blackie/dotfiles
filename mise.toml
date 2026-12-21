@@ -1,6 +1,6 @@
 [tools]
 node           = "26.15.1"
-npm            = "11.21.3"
+npm            = "12.2.3"
 "npm:corepack" = "0.37.0"
 python         = "3.15.3"
 uv             = "0.14.0"
