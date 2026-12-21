@@ -1,5 +1,5 @@
 [tools]
-node           = "24.21.0"
+node           = "24.24.0"
 npm            = "11.21.3"
 "npm:corepack" = "0.37.0"
 python         = "3.15.3"
