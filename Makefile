@@ -84,9 +84,9 @@ install:
 	$(PYTHON_UV) sync --locked --no-active --project $(PYTHON_PROJECT_DIR)
 
 ### Chezmoi
-## apply the chezmoi configuration to the home directory
+## refresh the local chezmoi config and apply the dotfiles
 apply:
-	chezmoi apply -R --force
+	chezmoi apply --init -R --force
 
 ### Voyager
 ## build pinned Voyager firmware from the local keymap

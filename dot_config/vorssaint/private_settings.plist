@@ -46,6 +46,7 @@
 			<string>com.openai.codex</string>
 			<string>com.google.Chrome</string>
 			<string>org.mozilla.firefox</string>
+			<string>org.nixos.firefox</string>
 			<string>com.1password.1password</string>
 		</array>
 		<key>batteryLimitPercent</key>

@@ -33,11 +33,11 @@ exec zsh -l
 
 Before reading source state (including during `init --apply`), chezmoi installs
 1Password CLI through Nix if the managed `op` is missing. Apply installs the
-shared CLI tools before running build scripts. Homebrew remains responsible for
-macOS desktop apps, fonts, and the Syncthing login service. Blueutil, Borders,
-and SwitchAudioSource are Nix packages on macOS. Existing Homebrew tools are not
-uninstalled automatically; the Nix profile takes priority in new shells. The
-remaining desktop configuration is still macOS-first.
+shared CLI tools before running build scripts. On macOS, Nix also installs
+Firefox, Blueutil, Borders, and SwitchAudioSource. The installer syncs Nix apps
+to `~/Applications/Nix Apps` for Spotlight. Homebrew manages the remaining
+desktop apps, fonts, and the Syncthing login service. Existing Homebrew tools
+stay installed and the Nix profile takes priority in new shells.
 
 ## Use
 
@@ -48,8 +48,9 @@ chezmoi status
 ```
 
 Scripts are hidden from `diff` and `status`; use `--exclude=none` to include
-them. The root `.chezmoi.toml.tmpl` generates machine-local configuration on
-`chezmoi init`; regular applies do not overwrite it.
+them. `make apply` regenerates the machine-local config from
+`.chezmoi.toml.tmpl` before applying the dotfiles. Plain `chezmoi apply` keeps
+the current config.
 
 Edit files in this repo, then apply. Changes made by an app need to be copied
 back into the repo before they can be shared across Macs.

@@ -1,5 +1,5 @@
 {
-  description = "Shared macOS and Linux command-line tools";
+  description = "Shared command-line tools and macOS applications";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
@@ -21,6 +21,7 @@
             config.allowUnfreePredicate =
               pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "1password-cli" "terraform" ];
           };
+          inherit (pkgs.stdenv.hostPlatform) isDarwin;
           homelabTofu = import ./opentofu.nix { inherit pkgs; };
           pinnedMise = import ./mise.nix { inherit pkgs; };
           pinnedUv = import ./uv.nix { inherit pkgs; };
@@ -97,21 +98,23 @@
                 zsh-autosuggestions
                 zsh-syntax-highlighting
               ]
-              ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin (
+              ++ pkgs.lib.optionals isDarwin (
                 with pkgs;
                 [
                   blueutil
+                  firefox
                   jankyborders
+                  rsync
                   switchaudio-osx
                 ]
               );
             pathsToLink = [
               "/bin"
               "/share"
-            ];
+            ] ++ pkgs.lib.optional isDarwin "/Applications";
             postBuild = ''
               ln -s ${pkgs.lua5_1}/bin/lua $out/bin/lua5.1
-            '' + pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+            '' + pkgs.lib.optionalString isDarwin ''
               ln -s ${pkgs.llvmPackages.llvm}/bin/dsymutil $out/bin/dsymutil
             '';
           };

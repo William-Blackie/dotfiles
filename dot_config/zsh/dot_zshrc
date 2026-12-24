@@ -155,7 +155,7 @@ if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh)"
 fi
 
-if [[ -z "${STARSHIP_SHELL:-}" && "${TERM:-}" != "dumb" ]] && command -v starship >/dev/null 2>&1; then
+if [[ "${TERM:-}" != "dumb" ]] && command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
 
