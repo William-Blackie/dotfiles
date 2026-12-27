@@ -1453,8 +1453,6 @@
 		<string>none</string>
 		<key>superKeySource</key>
 		<string>capsLock</string>
-		<key>supportUpdateIntroVersion</key>
-		<string>3.4.3-support</string>
 		<key>switcherAllWindowsShortcut</key>
 		<string>option:48</string>
 		<key>switcherAllWindowsShortcutEnabled</key>

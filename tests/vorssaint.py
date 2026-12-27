@@ -1,4 +1,4 @@
-"""Check active Vorssaint shortcuts for collisions and reserved modifiers."""
+"""Check portable Vorssaint settings and active shortcuts."""
 
 import plistlib
 import unittest
@@ -86,6 +86,9 @@ class VorssaintConfigurationTests(unittest.TestCase):
             cls.settings = plistlib.load(file)["settings"]
 
     settings: dict[str, Any]
+
+    def test_donation_prompt_dismissal_stays_local(self) -> None:
+        self.assertNotIn("supportUpdateIntroVersion", self.settings)
 
     def test_active_shortcuts_are_unique(self) -> None:
         seen: dict[tuple[frozenset[str], int], str] = {}

@@ -29,8 +29,9 @@ settings_file="$HOME/.config/vorssaint/settings.plist"
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/vorssaint"
 mkdir -p "$state_dir"
 chmod 700 "$state_dir"
-"$app_binary" --export-settings "$state_dir/previous-settings.plist"
-chmod 600 "$state_dir/previous-settings.plist"
+backup="$state_dir/previous-settings.plist"
+"$app_binary" --export-settings "$backup"
+chmod 600 "$backup"
 
 # The native importer requires Vorssaint to be closed. Reopen an existing
 # session even if the import fails; start a fresh setup after a successful import.
@@ -58,5 +59,11 @@ if pgrep -x Vorssaint >/dev/null; then
 fi
 
 "$app_binary" --import-settings "$settings_file"
+
+# A full import forgets which donation prompt this Mac has dismissed.
+if support_version="$(/usr/bin/plutil -extract settings.supportUpdateIntroVersion raw "$backup" 2>/dev/null)"; then
+    /usr/bin/defaults write com.vorssaint.utils supportUpdateIntroVersion -string "$support_version"
+fi
+
 # The first normal launch also registers the saved launch-at-login preference.
 start_app=true

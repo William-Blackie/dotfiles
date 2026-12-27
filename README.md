@@ -133,17 +133,19 @@ tmux source-file ~/.config/tmux/tmux.conf
 
 ## Vorssaint
 
-The tracked plist is a native settings export. Chezmoi imports it when the
-snapshot changes, restarting Vorssaint and saving the previous settings under
-`~/.local/state/vorssaint/previous-settings.plist`. Each Mac needs a version
-supporting `--import-settings`; permissions and Login Items approval are local.
+When the plist changes, chezmoi backs up your settings to
+`~/.local/state/vorssaint/previous-settings.plist`, imports the file and
+restarts Vorssaint. This needs a version with `--import-settings` support.
+Permissions and Login Items approval stay local.
 
-To save changes from the app:
+Vorssaint reads the plist on every launch. Strip the donation prompt version
+from new exports so it can't undo a dismissal on another Mac.
 
 ```sh
-/Applications/Vorssaint.app/Contents/MacOS/Vorssaint --export-settings \
-  ~/dotfiles/dot_config/vorssaint/private_settings.plist
-git -C ~/dotfiles diff -- dot_config/vorssaint/private_settings.plist
+settings=~/dotfiles/dot_config/vorssaint/private_settings.plist
+/Applications/Vorssaint.app/Contents/MacOS/Vorssaint --export-settings "$settings"
+plutil -remove settings.supportUpdateIntroVersion "$settings"
+git -C ~/dotfiles diff -- "$settings"
 chezmoi apply
 ```
 
@@ -153,10 +155,7 @@ excludes password managers. Auto-quit excludes development apps and browsers.
 Cleanup is scheduled for Monday at 09:00 local time and moves selected items to
 Trash.
 
-- [ ] Check whether
-      [Vorssaint #497](https://github.com/vorssaint/vorssaint-utils/issues/497)
-      has shipped automatic settings-file loading, then replace the import
-      script.
+- [ ] Drop the import script once all Macs run Vorssaint 3.4.4 or later.
 
 ## k9s
 
