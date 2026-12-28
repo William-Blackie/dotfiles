@@ -22,13 +22,12 @@ gui:
     authorColors:
       "*": "#b4befe"
     branchColorPatterns:
-      "^main(/|$)": "#a6e3a1"
-      "^master(/|$)": "#a6e3a1"
+      "^(main|master)(/|$)": "#a6e3a1"
       "^develop(/|$)": "#f9e2af"
-      "^feature/\\*(/|$)": "#89b4fa"
-      "^hotfix/\\*(/|$)": "#f38ba8"
-      "^release/\\*(/|$)": "#cba6f7"
-      "^support/\\*(/|$)": "#94e2d5"
+      "^feature/": "#89b4fa"
+      "^hotfix/": "#f38ba8"
+      "^release/": "#cba6f7"
+      "^support/": "#94e2d5"
 git:
   overrideGpg: true
 customCommands:
