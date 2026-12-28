@@ -158,7 +158,7 @@ one complete package set with `nix-env --set`. The pinned 1Password CLI package
 supports Apple Silicon macOS and both Linux architectures; Intel macOS is not
 included here.
 
-On macOS, add apps alongside `firefox` in the Darwin list in `.nix/flake.nix`
-and run `chezmoi apply`. The installer mirrors the profile's app bundles into
-`~/Applications/Nix Apps` for Spotlight. Keep other files out of this folder
-because the sync removes anything absent from the profile.
+To add a macOS app, put it alongside `firefox` in `.nix/flake.nix` and run
+`chezmoi apply`. The installer copies app bundles to `~/Applications/Nix Apps`
+for Spotlight and removes bundles that are no longer in the profile. Keep
+manually installed apps elsewhere.

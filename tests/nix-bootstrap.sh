@@ -17,7 +17,7 @@ env HOME="$test_dir/home" XDG_STATE_HOME="$test_dir/home/.local/state" PATH=/usr
 nix() {
     printf '%s\n' "$*" >>"$TEST_NIX_LOG"
     [[ "${TEST_BUILD_FAIL:-0}" == 0 ]] || return 1
-    printf '/nix/store/test-dotfiles-tools\n'
+    printf '%s\n' "${TEST_STORE_PATH:-/nix/store/test-dotfiles-tools}"
 }
 nix-env() {
     printf '%s\n' "$*" >>"$TEST_PROFILE_LOG"
@@ -50,4 +50,27 @@ fi
 env HOME="$test_dir/home" bash "$source_dir/.install-nix-packages.sh"
 grep -q '#default' "$TEST_NIX_LOG"
 grep -q -- '--set /nix/store/test-dotfiles-tools' "$TEST_PROFILE_LOG"
+
+# A Nix profile links to app bundles in the store. Spotlight needs real files.
+export TEST_STORE_PATH="$test_dir/profile"
+apps="$test_dir/home/Applications/Nix Apps"
+mkdir -p "$TEST_STORE_PATH"/{Applications,bin} "$test_dir/Firefox.app" "$apps/Old.app"
+ln -s "$(command -v rsync)" "$TEST_STORE_PATH/bin/rsync"
+ln -s "$test_dir/Firefox.app" "$TEST_STORE_PATH/Applications/Firefox.app"
+touch "$apps/notes.txt" "$test_dir/Firefox.app/firefox"
+mdimport() { :; }
+export -f mdimport
+env HOME="$test_dir/home" bash "$source_dir/.install-nix-packages.sh"
+[[ -f "$apps/Firefox.app/firefox" && ! -L "$apps/Firefox.app" ]]
+[[ -f "$apps/notes.txt" && ! -e "$apps/Old.app" ]]
+
+mv "$apps" "$test_dir/elsewhere"
+ln -s "$test_dir/elsewhere" "$apps"
+: >"$TEST_PROFILE_LOG"
+if env HOME="$test_dir/home" bash "$source_dir/.install-nix-packages.sh" 2>"$test_dir/error"; then
+    echo "Expected a symlinked app directory to stop installation" >&2
+    exit 1
+fi
+grep -q 'symlink' "$test_dir/error"
+[[ ! -s "$TEST_PROFILE_LOG" ]]
 echo "Nix bootstrap tests passed"
