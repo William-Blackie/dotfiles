@@ -2,6 +2,7 @@ local root = vim.fn.getcwd()
 vim.opt.rtp:prepend(root .. "/dot_config/exact_nvim")
 local plugins = vim.fn.stdpath("data") .. "/lazy/"
 vim.opt.rtp:append(plugins .. "nvim-html-css")
+vim.opt.rtp:append(plugins .. "nvim-lint")
 
 local scratch = vim.fn.tempname()
 vim.fn.mkdir(scratch, "p")
@@ -79,7 +80,11 @@ local ok, err = xpcall(function()
     write(dir .. "/.git", {}) -- Worktree-style root marker.
     write(dir .. "/index.html", { '<div class="project"></div>' })
   end
-  write(a .. "/.envrc", { "export NVIM_TEST_PROJECT=A", "export NVIM_TEST_ONLY_A=yes" })
+  write(a .. "/.envrc", {
+    "export NVIM_TEST_PROJECT=A",
+    "export NVIM_TEST_ONLY_A=yes",
+    "export NVIM_TERRAFORM_CLI=tofu",
+  })
   write(b .. "/.envrc", { "export NVIM_TEST_PROJECT=B" })
   for _, dir in ipairs({ a, b }) do
     assert(vim.system({ "direnv", "allow", dir }):wait().code == 0)
@@ -87,6 +92,7 @@ local ok, err = xpcall(function()
   check("direnv switches and restores on buffer and directory changes", function()
     vim.env.NVIM_TEST_PROJECT = "original"
     vim.env.NVIM_TEST_ONLY_A = nil
+    vim.env.NVIM_TERRAFORM_CLI = nil
     vim.cmd.edit(a .. "/index.html")
     local env = require("lib.project_env")
     env.setup()
@@ -101,6 +107,18 @@ local ok, err = xpcall(function()
     equal(vim.env.NVIM_TEST_PROJECT, "A")
     vim.cmd.cd(plain)
     equal(vim.env.NVIM_TEST_PROJECT, "original")
+  end)
+  check("Terraform linting and formatting follow the project CLI", function()
+    local lint = require("plugins.lint").opts.linters.terraform_validate
+    local fmt = require("plugins.conform").opts.formatters.terraform_fmt.command
+    local function expect_cli(path, cli)
+      vim.cmd.edit(path)
+      equal(lint().cmd, cli)
+      equal(fmt(), cli)
+    end
+    expect_cli(a .. "/main.tf", "tofu")
+    expect_cli(plain .. "/main.tf", "terraform")
+    expect_cli(a .. "/main.tf", "tofu")
   end)
   check(
     "unapproved direnv unloads the old project without executing the new one",
@@ -263,6 +281,14 @@ local ok, err = xpcall(function()
     assert(cmp_spec.opts.sources.providers.emoji.should_show_items() == false)
     local keyguide = dofile(root .. "/dot_hammerspoon/keyguide.lua")
     assert(keyguide.count("aerospace") > 20)
+  end)
+  check("Ruby provider setup keeps project tools ahead of Nix", function()
+    local tofu = scratch .. "/bin/tofu"
+    write(tofu, { "#!/bin/sh", "exit 0" })
+    vim.fn.setfperm(tofu, "rwxr-xr-x")
+    vim.env.PATH = scratch .. "/bin:" .. vim.env.PATH
+    require("config.options")
+    equal(vim.fn.exepath("tofu"), tofu)
   end)
 end, debug.traceback)
 

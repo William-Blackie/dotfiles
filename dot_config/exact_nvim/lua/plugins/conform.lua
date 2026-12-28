@@ -1,6 +1,5 @@
 -- https://www.lazyvim.org/plugins/formatting
 return {
-
   "stevearc/conform.nvim",
   dependencies = { "mason.nvim" },
   opts = {
@@ -39,6 +38,7 @@ return {
     },
     ---@type table<string, table|fun(bufnr: integer): table|nil>
     formatters = {
+      terraform_fmt = { command = require("lib.project_env").terraform_cli },
       prettier = {
         -- Prettier cannot infer YAML from the final .tpl extension.
         options = { ft_parsers = { yaml = "yaml" } },

@@ -187,6 +187,23 @@ Project environments come from approved direnv `.envrc` files. Run
 `direnv allow` after reviewing a project's configuration. Restart language
 servers when their environment changes. Virtualenv selection remains explicit.
 
+Neovim runs `terraform fmt` and `terraform validate` by default. To use
+OpenTofu, add the first line below to the project's `.envrc`. Include the rest
+if mise pins both tools.
+
+```bash
+export NVIM_TERRAFORM_CLI=tofu
+
+watch_file mise.toml
+while IFS= read -r bin; do
+  PATH_add "$bin"
+done < <(mise bin-paths opentofu terraform)
+```
+
+For projects with a committed lockfile, run
+`tofu init -backend=false -lockfile=readonly` in each root module to install
+providers for validation. Repeat when provider versions change.
+
 The local Django ORM plugin has its own
 [usage notes](dot_config/exact_nvim/lua/django-orm-analyzer/README.md).
 

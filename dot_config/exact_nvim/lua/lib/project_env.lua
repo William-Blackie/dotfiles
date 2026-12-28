@@ -3,6 +3,10 @@ local first_update = true
 local updating = false
 local last_error
 
+function M.terraform_cli()
+  return vim.env.NVIM_TERRAFORM_CLI == "tofu" and "tofu" or "terraform"
+end
+
 -- Direnv owns the environment diff, including restoration and .envrc approval.
 function M.update(directory)
   if updating or vim.fn.executable("direnv") ~= 1 then

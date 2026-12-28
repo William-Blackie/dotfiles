@@ -25,8 +25,6 @@ local python_bin = nvim_env .. "/python/.venv/bin"
 local node_bin = nvim_env .. "/node/bin:" .. nvim_env .. "/node/node_modules/.bin"
 local node_host = nvim_env .. "/node/node_modules/neovim/bin/cli.js"
 local ruby_host = nvim_env .. "/ruby/bin/neovim-ruby-host"
-local ruby_executable = vim.fn.exepath("ruby")
-local ruby_bin = vim.fn.fnamemodify(ruby_executable, ":h")
 local ruby_gems = nvim_env .. "/ruby/gems"
 local perl_host = vim.fn.exepath("perl")
 
@@ -38,10 +36,11 @@ if vim.fn.executable(nvim_env .. "/node/bin/node") == 1 then
   vim.env.PATH = node_bin .. ":" .. vim.env.PATH
 end
 
-if ruby_executable ~= "" then
+if vim.fn.executable("ruby") == 1 then
   vim.env.GEM_HOME = ruby_gems
   vim.env.GEM_PATH = ruby_gems
-  vim.env.PATH = ruby_bin .. ":" .. ruby_gems .. "/bin:" .. vim.env.PATH
+  -- Prepending Ruby's bin directory would put Nix ahead of project tools.
+  vim.env.PATH = ruby_gems .. "/bin:" .. vim.env.PATH
 end
 
 if vim.fn.executable(python_host) == 1 then

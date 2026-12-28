@@ -1,7 +1,7 @@
 ---@class LintConfig
 ---Configuration for nvim-lint (linting)
 ---@field linters_by_ft table<string, string[]> Linters mapped to filetypes
----@field linters table<string, table> Custom linter configurations
+---@field linters table<string, table|fun(): table> Custom linter configurations
 
 ---Linting with nvim-lint
 ---@type LazyPluginSpec
@@ -22,10 +22,13 @@ return {
       scss = { "stylelint" },
       markdown = { "markdownlint-cli2" },
     },
-    -- LazyVim extension to easily override linter options
-    -- or add custom linters.
-    ---@type table<string,table>
     linters = {
+      terraform_validate = function()
+        if require("lib.project_env").terraform_cli() == "tofu" then
+          return require("lint.linters.tofu")()
+        end
+        return require("lint.linters.terraform_validate")()
+      end,
       kube_linter = {
         cmd = "kube-linter",
         stdin = false,
