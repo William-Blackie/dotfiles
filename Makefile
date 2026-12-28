@@ -4,6 +4,9 @@ SHELL := /bin/bash
 # Use project tools even in shells without mise activation.
 export PATH := $(shell mise bin-paths | tr '\n' ':')$(PATH)
 
+# Use the PyPI index recorded in both uv lockfiles.
+unexport UV_DEFAULT_INDEX
+
 PRETTIER_GLOBS := "**/*.{md,json,yml,yaml}"
 MARKDOWN_FILES := $(shell git ls-files '*.md')
 SHELL_FILES := $(shell git ls-files '*.sh' 'dot_zshenv' 'dot_config/exact_borders/executable_bordersrc' | while IFS= read -r f; do [ -f "$$f" ] && printf '%s\n' "$$f"; done)

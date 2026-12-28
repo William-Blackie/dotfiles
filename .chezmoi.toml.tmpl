@@ -1,6 +1,9 @@
 sourceDir = {{ .chezmoi.sourceDir | quote }}
 workingTree = {{ .chezmoi.sourceDir | quote }}
 
+# Archive progress bars can leave Ctrl+C disabled during Git pulls.
+progress = false
+
 [hooks.read-source-state.pre]
 command = "bash"
 args = [{{ joinPath .chezmoi.sourceDir ".install-password-manager.sh" | quote }}]
